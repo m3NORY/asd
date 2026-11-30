@@ -1,0 +1,111 @@
+# 1
+  
+def count_inversions(arr):
+    if len(arr) <= 1:
+        return 0
+
+    mid = len(arr) // 2
+
+    left = arr[:mid]
+    right = arr[mid:]
+
+    count = count_inversions(left)
+    count += count_inversions(right)
+
+    i = 0
+    j = 0
+    merged = []
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+            count += len(left) - i
+
+    merged += left[i:]
+    merged += right[j:]
+
+    arr[:] = merged
+
+    return count
+
+
+numbers = list(map(int, input("Введите числа: ").split()))
+
+print("Количество инверсий:", count_inversions(numbers))
+
+
+
+# 2 
+          
+n = int(input("Введите размер массива: "))
+x = int(input("Введите количество обменов: "))
+
+max_x = n * (n - 1) // 2
+
+if x < 0 or x > max_x:
+    print("Невозможно построить массив")
+else:
+    numbers = list(range(1, n + 1))
+    arr = []
+
+    while len(numbers) > 0:
+        k = min(x, len(numbers) - 1)
+
+        arr.append(numbers.pop(k))
+
+        x -= k
+
+    print("Полученный массив:", arr)
+
+
+# 3 
+import random
+
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    pivot = random.choice(arr)
+
+    left = []
+    middle = []
+    right = []
+
+    for number in arr:
+        if number < pivot:
+            left.append(number)
+        elif number == pivot:
+            middle.append(number)
+        else:
+            right.append(number)
+
+    return quick_sort(left) + middle + quick_sort(right)
+
+
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    first = arr[0]
+    middle = arr[len(arr) // 2]
+    last = arr[-1]
+
+    pivot = sorted([first, middle, last])[1]
+
+    left = []
+    middle_list = []
+    right = []
+
+    for number in arr:
+        if number < pivot:
+            left.append(number)
+        elif number == pivot:
+            middle_list.append(number)
+        else:
+            right.append(number)
+
+    return quick_sort(left) + middle_list + quick_sort(right)
